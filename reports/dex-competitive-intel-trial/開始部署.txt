@@ -1,0 +1,85 @@
+🚀 部署 Bangkok Healthy Eats 到免費網站 - 簡單步驟
+
+═══════════════════════════════════════════════════════════════
+
+📋 方法 1：使用 Vercel（最簡單，推薦！）
+
+═══════════════════════════════════════════════════════════════
+
+步驟 1️⃣：準備代碼到 GitHub
+
+1. 打開終端機（Terminal）
+2. 執行以下命令：
+
+   cd "/Users/soso/Documents/New project/reports/dex-competitive-intel-trial"
+   
+   git add .
+   git commit -m "Bangkok Healthy Eats App"
+   
+   # 如果還沒有 GitHub 倉庫，先到 github.com 創建一個
+   # 然後執行：
+   git remote add origin https://github.com/你的用戶名/bangkok-healthy-eats.git
+   git push -u origin main
+
+步驟 2️⃣：部署到 Vercel
+
+1. 打開瀏覽器，訪問：https://vercel.com
+2. 點擊右上角 "Sign Up" 或 "Log In"
+3. 選擇 "Continue with GitHub"（使用 GitHub 帳號登入）
+4. 點擊右上角 "Add New..." → "Project"
+5. 在 "Import Git Repository" 中，選擇你的 `bangkok-healthy-eats` 倉庫
+6. 點擊 "Import"
+7. Vercel 會自動檢測 Next.js，所有設置都是自動的
+8. 點擊 "Deploy" 按鈕
+9. 等待 2-3 分鐘...
+
+步驟 3️⃣：獲得分享連結
+
+✅ 部署完成後，你會看到一個 URL，例如：
+   https://bangkok-healthy-eats-xxxxx.vercel.app
+
+✅ 這個連結可以：
+   - 分享給任何人
+   - 在任何設備上打開
+   - 永久免費使用
+
+═══════════════════════════════════════════════════════════════
+
+📋 方法 2：使用 Netlify（替代方案）
+
+═══════════════════════════════════════════════════════════════
+
+1. 訪問：https://netlify.com
+2. 使用 GitHub 登入
+3. 點擊 "Add new site" → "Import an existing project"
+4. 選擇你的 GitHub 倉庫
+5. 構建設置：
+   - Build command: npm install && npm run build
+   - Publish directory: .next
+6. 點擊 "Deploy site"
+
+═══════════════════════════════════════════════════════════════
+
+💡 提示
+
+═══════════════════════════════════════════════════════════════
+
+- 如果沒有 GitHub 帳號，先到 github.com 註冊（免費）
+- 如果沒有 Node.js，可以跳過本地構建，直接使用 Vercel
+- Vercel 會自動處理所有構建和部署
+- 完全免費，無需信用卡
+- 每次更新代碼，推送到 GitHub 會自動重新部署
+
+═══════════════════════════════════════════════════════════════
+
+❓ 需要幫助？
+
+═══════════════════════════════════════════════════════════════
+
+查看詳細說明：
+- DEPLOY_NOW.md - 最詳細的步驟
+- QUICK_DEPLOY.md - 快速參考
+- README.md - 項目說明
+
+═══════════════════════════════════════════════════════════════
+

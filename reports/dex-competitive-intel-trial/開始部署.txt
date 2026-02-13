@@ -1,85 +1,136 @@
-🚀 部署 Bangkok Healthy Eats 到免費網站 - 簡單步驟
-
+═══════════════════════════════════════════════════════════════
+🚀 從零開始部署到 Vercel - 完整步驟
 ═══════════════════════════════════════════════════════════════
 
-📋 方法 1：使用 Vercel（最簡單，推薦！）
+📋 前置準備
+───────────────────────────────────────────────────────────────
+✅ GitHub 帳號（如果沒有，先到 github.com 註冊）
+✅ 專案代碼已經準備好
+✅ 終端機可以正常使用
 
 ═══════════════════════════════════════════════════════════════
-
-步驟 1️⃣：準備代碼到 GitHub
+步驟 1️⃣：準備 Git 倉庫
+═══════════════════════════════════════════════════════════════
 
 1. 打開終端機（Terminal）
-2. 執行以下命令：
+   - Mac: 按 Cmd + Space，輸入 "Terminal"
 
+2. 進入專案目錄
    cd "/Users/soso/Documents/New project/reports/dex-competitive-intel-trial"
-   
+
+3. 添加所有文件
    git add .
-   git commit -m "Bangkok Healthy Eats App"
-   
-   # 如果還沒有 GitHub 倉庫，先到 github.com 創建一個
-   # 然後執行：
+
+4. 提交代碼
+   git commit -m "Bangkok Healthy Eats - Ready for deployment"
+
+═══════════════════════════════════════════════════════════════
+步驟 2️⃣：創建 GitHub 倉庫
+═══════════════════════════════════════════════════════════════
+
+1. 訪問 https://github.com 並登入
+
+2. 點擊右上角 "+" → "New repository"
+
+3. 填寫信息：
+   - Repository name: bangkok-healthy-eats
+   - 選擇 "Public"
+   - ⚠️ 不要勾選任何初始化選項
+
+4. 點擊 "Create repository"
+
+5. 記下倉庫 URL（例如）：
+   https://github.com/你的用戶名/bangkok-healthy-eats.git
+
+═══════════════════════════════════════════════════════════════
+步驟 3️⃣：推送到 GitHub
+═══════════════════════════════════════════════════════════════
+
+在終端機執行：
+
+1. 連接 GitHub 倉庫
    git remote add origin https://github.com/你的用戶名/bangkok-healthy-eats.git
+
+2. 設置主分支
+   git branch -M main
+
+3. 推送到 GitHub
    git push -u origin main
 
-步驟 2️⃣：部署到 Vercel
+⚠️ 如果要求輸入密碼：
+   使用 GitHub Personal Access Token（不是密碼）
 
-1. 打開瀏覽器，訪問：https://vercel.com
-2. 點擊右上角 "Sign Up" 或 "Log In"
-3. 選擇 "Continue with GitHub"（使用 GitHub 帳號登入）
-4. 點擊右上角 "Add New..." → "Project"
-5. 在 "Import Git Repository" 中，選擇你的 `bangkok-healthy-eats` 倉庫
-6. 點擊 "Import"
-7. Vercel 會自動檢測 Next.js，所有設置都是自動的
+   獲取 Token：
+   1. 訪問 https://github.com/settings/tokens
+   2. 點擊 "Generate new token" → "Generate new token (classic)"
+   3. 勾選 "repo" 權限
+   4. 點擊 "Generate token"
+   5. 複製 token（只會顯示一次）
+
+   使用 Token 推送：
+   git push https://你的TOKEN@github.com/你的用戶名/bangkok-healthy-eats.git main
+
+═══════════════════════════════════════════════════════════════
+步驟 4️⃣：部署到 Vercel
+═══════════════════════════════════════════════════════════════
+
+1. 訪問 https://vercel.com
+
+2. 點擊 "Sign Up" 或 "Log In"
+
+3. 選擇 "Continue with GitHub"（使用 GitHub 登入）
+
+4. 授權 Vercel 訪問 GitHub
+
+5. 點擊右上角 "Add New..." → "Project"
+
+6. 在 "Import Git Repository" 中選擇 "bangkok-healthy-eats"
+
+7. 確認設置（通常不需要修改）：
+   - Framework Preset: Next.js（自動）
+   - Root Directory: ./（默認）
+   - Build Command: npm run build（自動）
+   - Output Directory: .next（自動）
+
 8. 點擊 "Deploy" 按鈕
+
 9. 等待 2-3 分鐘...
 
-步驟 3️⃣：獲得分享連結
-
-✅ 部署完成後，你會看到一個 URL，例如：
-   https://bangkok-healthy-eats-xxxxx.vercel.app
-
-✅ 這個連結可以：
-   - 分享給任何人
-   - 在任何設備上打開
-   - 永久免費使用
+10. 完成！獲得你的 URL：
+    https://bangkok-healthy-eats-xxxxx.vercel.app
 
 ═══════════════════════════════════════════════════════════════
-
-📋 方法 2：使用 Netlify（替代方案）
-
+步驟 5️⃣：驗證部署
 ═══════════════════════════════════════════════════════════════
 
-1. 訪問：https://netlify.com
-2. 使用 GitHub 登入
-3. 點擊 "Add new site" → "Import an existing project"
-4. 選擇你的 GitHub 倉庫
-5. 構建設置：
-   - Build command: npm install && npm run build
-   - Publish directory: .next
-6. 點擊 "Deploy site"
+1. 點擊 Vercel 提供的 URL
+
+2. 應該能看到你的應用正常運行
+
+3. 如果看到 404 錯誤：
+   - 點擊 "Build Logs" 查看錯誤
+   - 修復錯誤後重新推送
+   - 或點擊 "Redeploy" 按鈕
 
 ═══════════════════════════════════════════════════════════════
-
-💡 提示
-
+🎉 完成！
 ═══════════════════════════════════════════════════════════════
 
-- 如果沒有 GitHub 帳號，先到 github.com 註冊（免費）
-- 如果沒有 Node.js，可以跳過本地構建，直接使用 Vercel
-- Vercel 會自動處理所有構建和部署
-- 完全免費，無需信用卡
-- 每次更新代碼，推送到 GitHub 會自動重新部署
+✅ 你的應用已經上線
+✅ 可以分享給任何人
+✅ 每次推送代碼會自動更新
 
 ═══════════════════════════════════════════════════════════════
-
-❓ 需要幫助？
-
+💡 快速方法：使用一鍵腳本
 ═══════════════════════════════════════════════════════════════
 
-查看詳細說明：
-- DEPLOY_NOW.md - 最詳細的步驟
-- QUICK_DEPLOY.md - 快速參考
-- README.md - 項目說明
+在終端機執行：
+./一鍵部署腳本.sh
+
+腳本會自動完成步驟 1-3，然後你只需要在 Vercel 部署即可。
 
 ═══════════════════════════════════════════════════════════════
+❓ 遇到問題？
+═══════════════════════════════════════════════════════════════
 
+查看詳細教程：完整部署教程.md
